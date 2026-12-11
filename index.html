@@ -137,7 +137,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 @media print{nav,.tt,.prog,.tools,.cnt,.exp,.recent,.go,dialog{display:none!important}.rv{opacity:1!important;transform:none!important}body{background:#fff;color:#000}}
 .hero{position:relative;isolation:isolate}
 .cover{background:var(--c,#555);background:linear-gradient(135deg,var(--c,#555),color-mix(in srgb,var(--c,#555) 55%,#000));text-shadow:0 4px 12px rgba(0,0,0,.35)}
-.boot{display:none;position:fixed;inset:0;z-index:100;background:#12142e;color:#fff;place-items:center;text-align:center;font-family:"DotGothic16",sans-serif;cursor:pointer}
+.boot{display:grid;position:fixed;inset:0;z-index:100;background:#12142e;color:#fff;place-items:center;text-align:center;font-family:"DotGothic16",sans-serif;cursor:pointer}
 .boot.on{display:grid;animation:bootout .5s 2.2s forwards}
 .boot b{display:block;font-size:clamp(32px,9vw,64px);font-weight:400;letter-spacing:.05em}
 .boot span{display:block;margin:18px auto 0;width:min(260px,70vw);height:14px;border:2px solid #fff;border-radius:99px;overflow:hidden}
@@ -282,7 +282,7 @@ body:not(.game):not(.pxbg) nav{background:color-mix(in srgb,var(--bg) 88%,transp
 body:not(.game):not(.pxbg) nav a{font-size:14px;letter-spacing:.04em;opacity:.85}
 body:not(.game):not(.pxbg) nav a:hover{opacity:1;text-decoration:none;color:var(--acc)}
 body:not(.game):not(.pxbg) nav a:not(.logo):not(.keep){display:none}
-body:not(.game):not(.pxbg) .boot,body:not(.game):not(.pxbg) .hud,body:not(.game):not(.pxbg) .mascot{display:none!important}
+body:not(.game):not(.pxbg) body:not(.game):not(.pxbg) .hud,body:not(.game):not(.pxbg) .mascot{display:none!important}
 body:not(.game):not(.pxbg) .hero{padding:88px 0 72px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 body:not(.game):not(.pxbg) .hero h1{font-size:clamp(38px,5.6vw,72px);line-height:1.25;font-weight:600;letter-spacing:.02em}
 body:not(.game):not(.pxbg) .hero h1 span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 30%,transparent) 62%);transform:none;color:var(--ink);padding:0 .06em;animation:none}
@@ -366,7 +366,7 @@ body.pres .pnext{display:none}
 </style>
 </head>
 <body>
-<div class="boot" id="boot" aria-hidden="true"><div><b>あそびば図鑑</b><span><i></i></span><p>PRESS START(クリックでスキップ)</p></div></div>
+<div class="boot on" id="boot" aria-hidden="true"><div><b>あそびば図鑑</b><span><i></i></span><p>PRESS START(クリックでスキップ)</p></div></div>
 <nav><div class="wrap"><a class="logo dot" href="#home">あそびば図鑑</a><a href="#home">ホーム</a><a href="#quiz">診断</a><a href="#games">ゲーム一覧</a><a href="#mine">自作ゲーム</a><a href="#info">用語・質問</a><select id="bgsel" aria-label="背景の種類"><option value="">通常の背景</option><option value="meadow">草原(昼・夜)</option><option value="space">宇宙</option><option value="city">夕焼けの街</option><option value="sea">海の中</option><option value="cave">ダンジョン</option><option value="brick">赤れんが(レトロ)</option></select><button class="tb" id="snd" aria-pressed="false" aria-label="効果音のオンとオフ">🔇</button><button class="tb" id="theme" aria-label="表示の明るさを切り替え">◐</button></div><div class="prog" id="prog"></div></nav>
 <main id="top">
 <div class="wrap">
@@ -790,8 +790,7 @@ var PL=[["Switch","Switch"],["PlayStation","PlayStation|PS"],["Xbox","Xbox"],["P
 bars("bar-p",PL.map(function(p){return [p[0],G.filter(function(x){return new RegExp(p[1]).test(x.p)}).length,p[1]]}),function(r){document.querySelector('.tools button[data-g="all"]').click();document.getElementById("plat").value=r[2];filt();document.getElementById("games").scrollIntoView()});
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 (function(){var b=document.getElementById("boot");
-if(reduce){b.remove();return}
-b.classList.add("on");
+if(!b)return;
 function off(){if(b.parentNode)b.remove()}b.onclick=off;setTimeout(off,2800)})();
 if(!reduce){var rs=document.querySelector(".hero .tag .rot"),ws=["見つかる","出会える","選べる"],wi=0;
 if(rs)setInterval(function(){wi=(wi+1)%ws.length;rs.textContent=ws[wi]},2600)}
